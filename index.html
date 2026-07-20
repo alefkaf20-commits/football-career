@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#071b18" />
+  <meta name="description" content="بازی فارسی کریر فوتبالی؛ بازیکنت را بساز، گردونه را بچرخان و افسانه شو." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>مسیر ستاره | کریر فوتبالی</title>
+</head>
+<body>
+  <div class="stadium-glow" aria-hidden="true"></div>
+  <main id="app">
+    <section id="welcome" class="screen active">
+      <div class="hero">
+        <div class="brand-mark">⚽</div>
+        <p class="eyebrow">کریر فوتبالی فارسی</p>
+        <h1>مسیر <span>ستاره</span></h1>
+        <p class="lead">از زمین خاکی تا بزرگ‌ترین ورزشگاه‌های دنیا؛ سرنوشتت با هر چرخش عوض می‌شود.</p>
+        <button id="startBtn" class="btn primary wide">ساخت بازیکن جدید <b>←</b></button>
+        <button id="continueBtn" class="btn ghost wide hidden">ادامه کریر ذخیره‌شده</button>
+      </div>
+      <div class="feature-strip"><span>🎡 اتفاق‌های تصادفی</span><span>🏆 جام و افتخار</span><span>💾 ذخیره خودکار</span></div>
+    </section>
+
+    <section id="creator" class="screen">
+      <header class="simple-header"><button class="icon-btn" data-back="welcome" aria-label="بازگشت">→</button><div><small>گام اول</small><h2>بازیکنت را بساز</h2></div></header>
+      <form id="playerForm" class="panel form-grid">
+        <label class="field"><span>نام بازیکن</span><input id="playerName" required maxlength="22" placeholder="مثلاً آرش نادری" autocomplete="off"></label>
+        <label class="field"><span>ملیت</span><select id="nationality"><option>ایران 🇮🇷</option><option>برزیل 🇧🇷</option><option>آرژانتین 🇦🇷</option><option>فرانسه 🇫🇷</option><option>اسپانیا 🇪🇸</option><option>انگلیس 🏴</option><option>پرتغال 🇵🇹</option><option>آلمان 🇩🇪</option></select></label>
+        <fieldset class="field full"><legend>پست تخصصی</legend><div class="choice-grid" id="positionChoices">
+          <label><input type="radio" name="position" value="مهاجم" checked><span><b>ST</b> مهاجم</span></label>
+          <label><input type="radio" name="position" value="هافبک"><span><b>CM</b> هافبک</span></label>
+          <label><input type="radio" name="position" value="مدافع"><span><b>CB</b> مدافع</span></label>
+          <label><input type="radio" name="position" value="دروازه‌بان"><span><b>GK</b> دروازه‌بان</span></label>
+        </div></fieldset>
+        <label class="field"><span>پای تخصصی</span><select id="preferredFoot"><option>راست</option><option>چپ</option></select></label>
+        <label class="field"><span>شماره محبوب</span><input id="shirtNumber" type="number" value="10" min="1" max="99"></label>
+        <div class="field full"><span>ویژگی اصلی</span><div class="choice-grid traits" id="traitChoices">
+          <label><input type="radio" name="trait" value="سرعتی" checked><span>⚡ سرعتی</span></label>
+          <label><input type="radio" name="trait" value="تکنیکی"><span>✨ تکنیکی</span></label>
+          <label><input type="radio" name="trait" value="جنگنده"><span>🔥 جنگنده</span></label>
+          <label><input type="radio" name="trait" value="باهوش"><span>🧠 باهوش</span></label>
+        </div></div>
+        <button class="btn primary full" type="submit">ورود به دنیای فوتبال</button>
+      </form>
+    </section>
+
+    <section id="game" class="screen game-screen">
+      <header class="game-header">
+        <div class="brand-mini"><span>⚽</span><div><small>مسیر ستاره</small><strong id="headerSeason">فصل ۱</strong></div></div>
+        <div class="header-actions"><button id="soundBtn" class="icon-btn" aria-label="صدا">🔊</button><button id="menuBtn" class="icon-btn" aria-label="منو">☰</button></div>
+      </header>
+
+      <div class="dashboard">
+        <article class="player-card panel">
+          <div class="jersey"><span id="cardNumber">۱۰</span><small id="cardPos">ST</small></div>
+          <div class="player-info"><small id="cardClub">آکادمی پارس</small><h2 id="cardName">بازیکن</h2><p><span id="cardAge">۱۷ ساله</span> · <span id="cardNation">ایران</span></p></div>
+          <div class="overall"><b id="overall">۶۲</b><small>امتیاز</small></div>
+          <div class="xp full"><div><span>پیشرفت تا امتیاز بعدی</span><b id="xpText">۰٪</b></div><i><em id="xpBar"></em></i></div>
+        </article>
+
+        <div class="quick-stats">
+          <div><small>ارزش</small><b id="valueStat">€۰.۴M</b></div><div><small>محبوبیت</small><b id="fansStat">۱K</b></div><div><small>انرژی</small><b id="energyStat">۱۰۰٪</b></div>
+        </div>
+
+        <article class="wheel-panel panel">
+          <div class="section-title"><div><small>رویداد این فصل</small><h3>گردونه سرنوشت</h3></div><span id="spinCount">۳ چرخش</span></div>
+          <div class="wheel-wrap">
+            <div class="pointer">▼</div>
+            <canvas id="wheel" width="600" height="600" aria-label="گردونه رویدادها"></canvas>
+            <button id="spinBtn" class="spin-center"><span>بچرخون</span><small>شروع</small></button>
+          </div>
+          <p class="wheel-hint" id="wheelHint">هر چرخش می‌تواند مسیر کریرت را عوض کند.</p>
+        </article>
+
+        <article class="season-stats panel">
+          <div class="section-title"><div><small id="seasonClubLabel">آکادمی پارس</small><h3>آمار فصل جاری</h3></div><button id="finishSeasonBtn" class="text-btn" disabled>پایان فصل ←</button></div>
+          <div class="stat-grid"><div><b id="apps">۰</b><small>بازی</small></div><div><b id="goals">۰</b><small id="goalLabel">گل</small></div><div><b id="assists">۰</b><small id="assistLabel">پاس گل</small></div><div><b id="rating">—</b><small>نمره</small></div></div>
+        </article>
+
+        <article class="timeline panel"><div class="section-title"><div><small>داستان تو</small><h3>آخرین اتفاق‌ها</h3></div></div><div id="timelineList" class="timeline-list"></div></article>
+      </div>
+      <nav class="bottom-nav"><button class="active" data-scroll="top">⌂<span>خانه</span></button><button data-scroll="wheel">◉<span>گردونه</span></button><button id="careerBtn">♜<span>کریر</span></button><button id="profileBtn">☆<span>افتخارات</span></button></nav>
+    </section>
+  </main>
+
+  <div id="eventModal" class="modal" aria-hidden="true"><div class="modal-card"><div id="eventIcon" class="event-icon">⚽</div><small id="eventType">رویداد</small><h2 id="eventTitle">عنوان رویداد</h2><p id="eventText"></p><div id="eventEffects" class="effects"></div><button id="eventClose" class="btn primary wide">ادامه کریر</button></div></div>
+  <div id="seasonModal" class="modal" aria-hidden="true"><div class="modal-card season-card"><span class="trophy">🏁</span><small>گزارش نهایی</small><h2 id="seasonTitle">فصل به پایان رسید</h2><div id="seasonSummary" class="summary-grid"></div><div id="transferArea"></div><button id="nextSeasonBtn" class="btn primary wide">شروع فصل بعد</button></div></div>
+  <div id="careerModal" class="modal" aria-hidden="true"><div class="modal-card large"><button class="modal-x" data-close="careerModal">×</button><small>کارنامه کامل</small><h2>مسیر حرفه‌ای</h2><div id="careerContent"></div></div></div>
+  <div id="profileModal" class="modal" aria-hidden="true"><div class="modal-card large"><button class="modal-x" data-close="profileModal">×</button><small>تالار افتخارات</small><h2>جام‌ها و دستاوردها</h2><div id="achievementContent" class="achievement-grid"></div></div></div>
+  <div id="menuModal" class="modal" aria-hidden="true"><div class="modal-card"><button class="modal-x" data-close="menuModal">×</button><h2>تنظیمات بازی</h2><button id="exportBtn" class="btn ghost wide">دریافت فایل ذخیره</button><label class="btn ghost wide file-label">بارگذاری فایل ذخیره<input id="importInput" type="file" accept="application/json"></label><button id="resetBtn" class="btn danger wide">شروع دوباره</button><p class="version">نسخه ۱.۰ · ساخته‌شده برای GitHub Pages</p></div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
